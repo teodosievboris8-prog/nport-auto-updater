@@ -1,0 +1,10 @@
+services:
+  - type: worker
+    name: nport-updater
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python nport_updater.py
+    schedule:
+      - cron: "0 3 1 * *"   # Run on the 1st of each month, 3:00 UTC
+        command: python nport_updater.py
